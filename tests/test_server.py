@@ -21,6 +21,7 @@ from chimerax_mcp.server import (
     _build_tool_screenshot_script,
     chimerax_api_read,
     chimerax_api_search,
+    chimerax_guide,
     chimerax_python_dir,
     chimerax_python_inspect,
     chimerax_reset,
@@ -63,6 +64,19 @@ class TestGetClient:
         client1 = get_client()
         client2 = get_client()
         assert client1 is client2
+
+
+class TestGuideTool:
+    def test_guide_describes_ai_client_mcp_workflow(self):
+        result = chimerax_guide.fn()
+
+        assert result["status"] == "ok"
+        assert result["title"] == "ChimeraX MCP Usage Guide"
+        assert result["recommended_first_tool"] == "chimerax_status"
+        assert "chimerax_start" in result["startup_sequence"]
+        assert "Do not launch ChimeraX directly from a shell" in result["guide"]
+        assert "chimerax_status" in result["guide"]
+        assert "chimerax_run" in result["guide"]
 
 
 class TestScreenshotValidation:

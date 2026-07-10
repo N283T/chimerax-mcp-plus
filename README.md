@@ -55,12 +55,24 @@ By default, the server auto-detects the latest installed ChimeraX. To use a spec
 }
 ```
 
+## Recommended AI Client Workflow
+
+AI clients such as Codex should use the MCP tools instead of launching ChimeraX directly from a shell. Before operating ChimeraX, call `chimerax_guide` once to read the recommended workflow, then use this sequence:
+
+1. Call `chimerax_status` to check whether ChimeraX REST control is already available.
+2. If ChimeraX is not running, call `chimerax_start` instead of launching ChimeraX directly.
+3. Use MCP tools such as `chimerax_open`, `chimerax_run`, `chimerax_models`, screenshots, view, and session tools for operations.
+4. Use `chimerax_api_search`, `chimerax_api_read`, `chimerax_python_inspect`, and script recipe tools before writing non-trivial ChimeraX Python scripts.
+
+Direct shell launches can bypass the REST setup and leave the MCP client unable to control the session. Only launch ChimeraX directly when the user explicitly asks for that.
+
 ## Available Tools
 
 ### ChimeraX Control
 
 | Tool | Description |
 |------|-------------|
+| `chimerax_guide` | Return the recommended AI-client workflow for using ChimeraX through MCP instead of direct shell launches |
 | `chimerax_detect` | Detect ChimeraX installation |
 | `chimerax_start` | Start ChimeraX with REST API enabled (supports `background` and optional `include_version` mode) |
 | `chimerax_stop` | Stop the ChimeraX process |
