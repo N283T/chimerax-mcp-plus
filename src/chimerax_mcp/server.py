@@ -108,6 +108,9 @@ def chimerax_start(
 ) -> dict[str, Any]:
     """Start ChimeraX with REST API enabled.
 
+    AI clients should use this tool instead of launching ChimeraX directly
+    from a shell, so the MCP server can enable and track REST control.
+
     Args:
         port: Port for REST API (default: 63269)
         nogui: Run without GUI (default: False)
@@ -235,8 +238,46 @@ def chimerax_stop() -> dict[str, Any]:
 
 
 @mcp.tool()
+def chimerax_guide() -> dict[str, Any]:
+    """Return the recommended workflow for AI clients using ChimeraX MCP.
+
+    Call this before operating ChimeraX from an AI client. It describes how to
+    avoid bypassing the MCP server with direct shell launches and how to start,
+    inspect, and control ChimeraX through MCP tools.
+    """
+    guide = """# ChimeraX MCP Usage Guide
+
+When using ChimeraX from an AI client, prefer this MCP server over shell
+commands or direct ChimeraX launches.
+
+Recommended startup sequence:
+1. Call `chimerax_guide` if you have not read this workflow yet.
+2. Call `chimerax_status` to check whether ChimeraX REST control is already available.
+3. If ChimeraX is not running, call `chimerax_start` instead of launching ChimeraX directly.
+4. Use `chimerax_open`, `chimerax_run`, `chimerax_models`, screenshot, view,
+   and session tools for operations.
+5. Use `chimerax_api_search`, `chimerax_api_read`, `chimerax_python_inspect`,
+   and script recipe tools before writing non-trivial ChimeraX Python scripts.
+
+Do not launch ChimeraX directly from a shell unless the user explicitly asks for
+that. Direct launches can bypass the REST setup and leave the MCP client unable
+to control the session.
+"""
+    return {
+        "status": "ok",
+        "title": "ChimeraX MCP Usage Guide",
+        "recommended_first_tool": "chimerax_status",
+        "startup_sequence": ["chimerax_guide", "chimerax_status", "chimerax_start"],
+        "guide": guide,
+    }
+
+
+@mcp.tool()
 def chimerax_status(include_version: bool = False) -> dict[str, Any]:
     """Check if ChimeraX REST server is running.
+
+    AI clients should call this before `chimerax_start` or other control tools
+    rather than probing ChimeraX by launching it directly.
 
     Args:
         include_version: If True, run the ChimeraX ``version`` command once
@@ -607,7 +648,9 @@ def _write_rich_log(
 
 @mcp.tool()
 def chimerax_run(command: str) -> dict[str, Any]:
-    """Execute a ChimeraX command.
+    """Execute a ChimeraX command through the MCP-managed REST connection.
+
+    Prefer this tool over shelling out to ChimeraX for routine commands.
 
     SECURITY NOTE: This tool can execute arbitrary ChimeraX commands, including
     Python code execution via 'runscript' and shell commands via 'shell'.
@@ -1207,7 +1250,7 @@ def chimerax_open(path_or_id: str) -> dict[str, Any]:
     Returns:
         Result of the open command.
     """
-    return _run_command(f"open {path_or_id}")
+    return _run_command(f"open {quote_chimerax_path(path_or_id)}")
 
 
 @mcp.tool()
