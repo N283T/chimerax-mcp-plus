@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-07-10
+
+### Added
+- #34 Add `chimerax_guide()` with an AI-client workflow that keeps ChimeraX control routed through MCP.
+
+### Fixed
+- #34 Quote local paths in `chimerax_open()` so paths with spaces work reliably.
+
 ## [0.6.0] - 2026-05-20
 
 ### Added
