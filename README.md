@@ -133,7 +133,7 @@ Recipes are static examples and are not executed by these tools. They are intend
 
 | Tool | Description |
 |------|-------------|
-| `chimerax_open` | Open structure file or fetch from PDB |
+| `chimerax_open` | Open a structure file or fetch from PDB; local paths are quoted for ChimeraX, including paths with spaces |
 | `chimerax_close` | Close models |
 | `chimerax_session_save` | Save session |
 | `chimerax_session_open` | Load session |

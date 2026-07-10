@@ -22,6 +22,7 @@ from chimerax_mcp.server import (
     chimerax_api_read,
     chimerax_api_search,
     chimerax_guide,
+    chimerax_open,
     chimerax_python_dir,
     chimerax_python_inspect,
     chimerax_reset,
@@ -77,6 +78,26 @@ class TestGuideTool:
         assert "Do not launch ChimeraX directly from a shell" in result["guide"]
         assert "chimerax_status" in result["guide"]
         assert "chimerax_run" in result["guide"]
+
+
+class TestOpenTool:
+    def test_open_quotes_local_paths_with_spaces(self):
+        with patch("chimerax_mcp.server._run_command") as run_command:
+            run_command.return_value = {"status": "ok"}
+
+            result = chimerax_open.fn("/tmp/my structure.cif")
+
+        assert result == {"status": "ok"}
+        run_command.assert_called_once_with('open "/tmp/my structure.cif"')
+
+    def test_open_keeps_simple_pdb_id_unquoted(self):
+        with patch("chimerax_mcp.server._run_command") as run_command:
+            run_command.return_value = {"status": "ok"}
+
+            result = chimerax_open.fn("1a0s")
+
+        assert result == {"status": "ok"}
+        run_command.assert_called_once_with("open 1a0s")
 
 
 class TestScreenshotValidation:

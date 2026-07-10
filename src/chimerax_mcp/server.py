@@ -1250,7 +1250,7 @@ def chimerax_open(path_or_id: str) -> dict[str, Any]:
     Returns:
         Result of the open command.
     """
-    return _run_command(f"open {path_or_id}")
+    return _run_command(f"open {quote_chimerax_path(path_or_id)}")
 
 
 @mcp.tool()
